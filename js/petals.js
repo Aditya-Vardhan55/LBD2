@@ -3,11 +3,20 @@ window.Petals = (() => {
   const { still } = window.App;
   const cv = document.getElementById('petals');
   const ctx = cv.getContext('2d');
-  let W, H, flakes = [], prev = 0, running = false;
+  let W = 0, H = 0, flakes = [], prev = 0, running = false;
+
+  /* Keep the drawing area equal to the canvas box on screen.
+     Mobile browser toolbars change the height while you scroll. */
+  function fit() {
+    const w = cv.clientWidth || innerWidth, h = cv.clientHeight || innerHeight;
+    if (cv.width !== w || cv.height !== h) {
+      cv.width = W = w;
+      cv.height = H = h;
+    }
+  }
 
   function burst(n, top) {
-    W = cv.width = innerWidth;
-    H = cv.height = innerHeight;
+    fit();
     for (let i = 0; i < n; i++) flakes.push({
       x: Math.random() * W,
       y: top ? -20 - Math.random() * H : H * .6,
@@ -24,10 +33,12 @@ window.Petals = (() => {
   }
 
   function fall(now) {
+    if (cv.clientWidth && (cv.width !== cv.clientWidth || cv.height !== cv.clientHeight)) fit();
     const dt = Math.min((now - prev) / 1000, .05);
     prev = now;
     ctx.clearRect(0, 0, W, H);
-    flakes = flakes.filter(f => f.y < H + 30);
+    /* Keep a petal until it is fully below the bottom edge, so it falls all the way out. */
+    flakes = flakes.filter(f => f.y - f.s < H);
     for (const f of flakes) {
       f.vy = Math.min(f.vy + 90 * dt, 110);
       f.vx *= .985;
@@ -57,12 +68,7 @@ window.Petals = (() => {
         o.disconnect();
       }
     }, { threshold: .01 }).observe(album);
-    // On resize the fixed canvas is cleared and resized to match the window.
-    addEventListener('resize', () => {
-      if (!running) return;
-      cv.width = innerWidth;
-      cv.height = innerHeight;
-    }, { passive: true });
+    addEventListener('resize', fit, { passive: true });
   }
 
   return { init, burst };
