@@ -92,8 +92,9 @@
   };
   $('#again').onclick = () => { endSeen = false; begin(); };
   $('#env').onclick = e => {
-    const open = $('#note').classList.toggle('open');
+    const open = e.currentTarget.closest('.letter').classList.toggle('open');
     e.currentTarget.setAttribute('aria-expanded', String(open));
+    e.currentTarget.querySelector('span').textContent = open ? 'Tap to close' : 'Tap to open';
   };
   const yes = () => {
     $('#ask').textContent = "It's a date";
