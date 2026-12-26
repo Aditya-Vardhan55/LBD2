@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#05061a">
+<title>For Liza</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Sacramento&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="gate" class="night"><h2>For Liza</h2>
+<p id="when" style="margin:0">Your birthday begins in</p>
+<div id="count" role="timer"><div><b id="cd">0</b>days</div><div><b id="ch">0</b>hours</div><div><b id="cm">0</b>mins</div><div><b id="cs">0</b>secs</div></div>
+<p class="phones"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="2"/><rect x="17" y="14" width="4" height="7" rx="2"/></svg>Put your headphones on first</p>
+<button id="open">Tap to open</button></div>
+
+<div id="player" hidden>
+  <div id="panel" hidden><b id="song"></b><span id="by"></span><div id="line" aria-live="polite"></div><button id="pp">Play</button> <button id="next">Next song</button></div>
+  <button id="disc" aria-label="Song player" aria-expanded="false"></button>
+</div>
+<audio id="audio" preload="auto"></audio>
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<section class="hero night">
+  <canvas id="bloom" role="img" aria-label="Lilies growing and blooming"></canvas>
+  <div class="copy wait" id="hello"><p>something beautiful, just for you</p><h1>Happy Birthday, Liza</h1></div>
+  <div class="down wait" id="down">scroll, there is more ↓</div>
+</section>
+
+<section class="paper" id="album">
+  <svg class="torn" id="torn" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+  <h2 class="t">You and me</h2>
+  <div class="spread">
+    <figure class="big" style="--r:-3deg"><img src="photos/mela.jpg" alt="Looking at each other at a fair" loading="lazy" decoding="async"><figcaption>my favourite view</figcaption></figure>
+    <figure style="--r:4deg;--tr:5deg"><img src="photos/selfie.jpg" alt="Close selfie" loading="lazy" decoding="async"><figcaption>you fit right here</figcaption></figure>
+    <figure style="--r:-4deg"><img src="photos/s2.jpg" alt="Heads together" loading="lazy" decoding="async"><figcaption>no words needed</figcaption></figure>
+    <figure style="--r:2deg"><img src="photos/s1.jpg" alt="Night selfie" loading="lazy" decoding="async"><figcaption>late evenings with you</figcaption></figure>
+  </div>
+
+  <h2 class="t">Colours and festivals</h2>
+  <div class="spread">
+    <figure style="--r:3deg"><img src="photos/holi.jpg" alt="Faces with Holi colours" loading="lazy" decoding="async"><figcaption>covered in colour, still cutest</figcaption></figure>
+    <figure class="big" style="--r:-2deg;--tr:4deg"><img src="photos/yellow.jpg" alt="Liza in a yellow dupatta beside Aditya at night" loading="lazy" decoding="async"><figcaption>you, in yellow</figcaption></figure>
+  </div>
+  <h2 class="t">Little things</h2>
+  <div class="spread">
+    <figure style="--r:-4deg"><img src="photos/rose.jpg" alt="A peach rose held in hand" loading="lazy" decoding="async"><figcaption>remember this rose?</figcaption></figure>
+    <figure style="--r:2deg;--tr:6deg"><img src="photos/her.jpg" alt="Liza resting her chin on her hand" loading="lazy" decoding="async"><figcaption>that look</figcaption></figure>
+    <figure style="--r:-2deg"><img src="photos/read.jpg" alt="Both looking down together" loading="lazy" decoding="async"><figcaption>even quiet is nice</figcaption></figure>
+    <figure style="--r:3deg"><img src="photos/bday.jpg" alt="Selfie indoors" loading="lazy" decoding="async"><figcaption>golden retriever &amp; black cat</figcaption></figure>
+  </div>
+</section>
+
+<section class="sketch night" id="sketch">
+  <canvas id="sk" role="img" aria-label="A portrait of Liza and Aditya drawn with floating particles"></canvas>
+  <div><h2 class="t" id="skname" style="margin:0">Us, in stardust</h2><p>Drag to turn it</p></div>
+  <button id="morph">Change shape</button>
+</section>
+
+<section class="paper">
+  <div class="letter">
+    <h2 class="t">A letter for you</h2>
+    <button id="env" aria-expanded="false"><span>Tap to open</span></button>
+    <div id="note"><div><p style="white-space:pre-line">Happy Birthday, Liza. ❤️
+
+I don't think words will ever be enough to explain how special you are to me, but today I want to try.
+
+You know, it's funny how one person can make ordinary things feel extraordinary. A random conversation, a silly moment, a little smile, or simply knowing that you're there can make an ordinary day feel a little more beautiful.
+
+I love all the little things about you. The way you smile, the way you talk, your little habits, your random moods, and even those moments when you don't realise just how adorable you are.
+
+I don't know what the future has planned for us, but I do know that I want to make plenty more memories with you. More laughs, more silly conversations, more photographs, more adventures, and more ordinary days that somehow become my favourite memories.
+
+I hope this new year of your life brings you everything your heart wishes for. I hope you keep smiling, keep growing, keep chasing the things you love, and never forget how wonderful you are.
+
+And whenever life gets a little difficult, I hope you remember that there's someone who believes in you, is proud of you, and feels incredibly lucky to have you in his life.
+
+Thank you for being you, Liza.
+
+Here's to you, to us, and to all the beautiful little moments that are still waiting for us.
+
+I love you. More than these words could ever explain.
+
+Always yours,
+LateNightCravings❤️</p></div></div>
+  </div>
+</section>
+
+<section class="paper">
+  <div class="jar">
+    <h2 class="t">A jar of little notes</h2>
+    <div class="tabs"><button id="tr" aria-pressed="true">20 reasons I love you</button><button id="tj" aria-pressed="false">Our little jokes</button></div>
+    <button id="jarbtn" aria-label="Pull a note from the jar"><svg viewBox="0 0 120 150" width="180" aria-hidden="true">
+      <rect x="30" y="6" width="60" height="18" rx="4" fill="#e6934c"/><path d="M34 24h52v10c14 6 20 14 20 28v64c0 12-8 18-20 18H34c-12 0-20-6-20-18V62c0-14 6-22 20-28z" fill="#cfe6ee88" stroke="#2a2233" stroke-width="2"/>
+      <g stroke="#2a223355"><path fill="#f6a5c4" d="M28 112l24-12 9 17-24 12z"/><path fill="#f2dc6b" d="M62 116l26-4 3 19-26 4z"/><path fill="#fff" d="M46 88l25 7-6 18-25-7z"/><path fill="#b9d8a8" d="M74 84l20 14-12 15-20-14z"/><path fill="#d8c8f5" d="M24 78l22-5 4 19-22 5z"/><path fill="#ffd0b0" d="M55 66l24 3-2 19-24-3z"/></g>
+      <path d="M45 30l30 0" stroke="#d9477f" stroke-width="5"/></svg></button>
+    <div class="slip" id="slip" aria-live="polite">Tap the jar</div>
+    <p id="left"></p>
+  </div>
+  <div class="dedicate">
+    <figure style="--r:-2deg"><img id="cover" src="photos/mela.jpg" alt="Album cover: the two of you at a fair" loading="lazy" decoding="async"><figcaption>This song is dedicated to you</figcaption></figure>
+    <p><b>Line Without a Hook</b>, Ricky Montgomery<br><b>Ride It (Kya Yehi Pyaar Hai)</b>, Hindi version, Jay Sean</p>
+  </div>
+</section>
+
+<section class="end night" id="end">
+  <canvas id="bloom2" aria-hidden="true"></canvas>
+  <h1 id="ask">One question, Liza</h1>
+  <p id="q">Will you go on a birthday date with me?</p>
+  <div class="row"><button id="yes">Yes</button><button id="yes2">Obviously yes</button></div>
+  <p><button id="again">Watch again</button></p>
+</section>
+
+<script src="data/notes.js"></script>
+<script src="data/portraits.js"></script>
+<script src="js/core.js"></script>
+<script src="js/flowers.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/portrait.js"></script>
+<script src="js/petals.js"></script>
+<script src="js/player.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

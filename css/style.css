@@ -1,0 +1,104 @@
+/* For Liza: night gate + bloom, torn paper scrapbook, letter, night ending */
+:root{
+  color-scheme:dark;
+  --night:#05061a;--deep:#0d1140;--paper:#fbf7ef;--ink:#2a2233;--rose:#d9477f;--petal:#fff3f7;--gold:#f2dc6b;--tape:#e6934c;
+  --script:'Sacramento',cursive;--serif:'Cormorant Garamond',Georgia,serif;--hand:'Caveat',cursive;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --cover:url("../photos/mela.jpg");
+}
+body{margin:0}
+[hidden]{display:none!important}
+img{max-width:100%}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--night);color:var(--petal);font:20px/1.5 var(--serif);overflow-x:hidden}
+body.locked{overflow:hidden;height:100%}
+section{position:relative;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+button{font:600 18px var(--serif);border:1px solid var(--gold);background:transparent;color:var(--gold);border-radius:99px;padding:12px 28px;min-height:48px;cursor:pointer;transition:transform .5s var(--ease),background .3s}
+button:hover{transform:translateY(-2px);background:rgba(242,220,107,.12)}
+button:active{transform:scale(.96)}
+button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.night{background:radial-gradient(120% 80% at 70% 0%,var(--deep),var(--night) 65%)}
+.hero{height:100svh;min-height:560px;display:flex;flex-direction:column;align-items:center}
+#bloom,#bloom2{position:absolute;inset:0;width:100%;height:100%}
+.hero::before,.end::before{content:'';position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 20% 30%,#ffeec899,transparent),radial-gradient(1px 1px at 70% 60%,#ffeec877,transparent),radial-gradient(1.5px 1.5px at 85% 20%,#ffeec866,transparent),radial-gradient(1px 1px at 40% 80%,#ffeec855,transparent);background-size:190px 230px}
+.hero .copy{position:relative;text-align:center;padding-top:7svh;transition:opacity 1.4s,transform 1.4s var(--ease)}
+.copy p{margin:0;color:var(--gold);font-style:italic}
+h1{font:400 clamp(52px,13vw,110px)/1.1 var(--script);margin:4px 0;text-wrap:balance}
+.wait{opacity:0;transform:translateY(18px);pointer-events:none}
+.down{position:absolute;bottom:22px;font-size:16px;opacity:.8;transition:opacity 1s}
+#gate{position:fixed;inset:0;z-index:5;display:grid;place-content:center;justify-items:center;gap:18px;text-align:center;padding:24px;transition:opacity 1s,visibility 1s}
+#gate.gone{opacity:0;visibility:hidden}
+#gate h2{font:400 clamp(56px,14vw,100px)/1 var(--script);margin:0}
+#gate small{font-size:16px;opacity:.7}
+.paper{background-color:var(--paper);color:var(--ink);background-image:linear-gradient(#2a223312 1px,transparent 1px),linear-gradient(90deg,#2a223312 1px,transparent 1px);background-size:26px 26px;padding-block:56px 112px}
+.torn{position:absolute;left:0;top:-23px;width:100%;height:24px;fill:var(--paper)}
+h2.t{font:400 clamp(44px,10vw,72px)/1.1 var(--script);text-align:center;margin:30px 0 26px}
+.spread{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:44px 34px;max-width:900px;margin:0 auto 40px}
+figure{margin:0;position:relative;width:min(300px,82vw);background:#fff;padding:12px 12px 8px;box-shadow:0 14px 34px #2a22332e;transform:rotate(var(--r,0deg));transition:transform 1.3s var(--ease),opacity .9s}
+figure.big{width:min(400px,88vw)}
+figure img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+figure::before{content:"";position:absolute;top:-12px;left:50%;width:96px;height:28px;background:var(--tape);opacity:.9;transform:translateX(-50%) rotate(var(--tr,-3deg));transition:transform .6s var(--ease) .55s,opacity .3s .55s}
+figcaption{font:500 27px/1.2 var(--hand);text-align:center;padding:10px 0 4px;clip-path:inset(0 0 0 0);transition:clip-path 1.4s ease-in-out .7s}
+.js figure.r{opacity:0;transform:translateY(70px) rotate(calc(var(--r,0deg)*3)) scale(1.08)}
+.js figure.r::before{opacity:0;transform:translateX(-50%) scale(1.5)}
+.js figure.r figcaption{clip-path:inset(0 100% 0 0)}
+.sketch{box-sizing:border-box;height:100svh;min-height:600px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding-block:40px 28px}
+.sketch>*:not(canvas){position:relative}
+#sk{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.sketch p{margin:0;font-size:17px;opacity:.75}
+.letter{max-width:560px;margin:0 auto;text-align:center}
+#env{position:relative;border:0;background:#e9b7a0;color:var(--ink);width:min(340px,86vw);height:200px;border-radius:6px;overflow:hidden;box-shadow:0 14px 30px #2a22332e}
+#env:hover{background:#eec0aa}
+#env::before{content:"";position:absolute;inset:0 0 40% 0;background:#d99a82;clip-path:polygon(0 0,100% 0,50% 100%)}
+#env span{position:absolute;bottom:22px;left:0;right:0}
+#note{display:grid;grid-template-rows:0fr;transition:grid-template-rows 1s var(--ease)}
+#note>div{overflow:hidden}
+#note.open{grid-template-rows:1fr}
+#note p{background:#fff;padding:28px 24px;margin:18px 4px;font:500 27px/1.35 var(--hand);text-align:left;box-shadow:0 10px 26px #2a22332e}
+.end{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding-bottom:96px}
+.end>*:not(canvas){position:relative}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+#petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+.phones{display:flex;align-items:center;gap:10px;justify-content:center;margin:0;font-style:italic;color:var(--gold)}
+#count{display:flex;gap:10px;justify-content:center;font-variant-numeric:tabular-nums}
+#count div{min-width:62px;padding:8px 4px;border:1px solid #fff3f733;border-radius:10px;font-size:14px}
+#count b{display:block;font-size:28px;line-height:1.1}
+
+/* floating song player: a small disc in the bottom corner; the panel opens only on tap */
+#player{position:fixed;z-index:6;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:flex-end;gap:8px;transition:opacity .6s;pointer-events:none}
+#player>*{pointer-events:auto}
+#player[hidden],#panel[hidden]{display:none}
+#disc{width:54px;height:54px;min-height:0;padding:0;border-radius:50%;border:2px solid var(--gold);background:var(--cover) center/cover;box-shadow:0 6px 20px #0008;transition:transform .4s var(--ease),opacity .4s,filter .3s}
+#disc:hover{transform:none;background:var(--cover) center/cover;filter:brightness(1.12)}
+#player.moving #disc{transform:scale(.86);opacity:.8}
+#player.playing #disc{animation:spin 9s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+#panel{width:min(260px,calc(100vw - 32px));background:#0d1140f2;color:var(--petal);border:1px solid #f2dc6b55;border-radius:14px;padding:12px;font-size:16px;line-height:1.3;text-align:center}
+#panel b{display:block}
+#panel #by{opacity:.8;font-size:15px}
+#line{margin:6px 0;font:500 22px/1.15 var(--hand);color:var(--gold);min-height:50px;display:grid;place-items:center}
+#panel button{font-size:15px;min-height:44px;padding:6px 14px}
+
+/* jar of notes + dedication */
+.jar{text-align:center;max-width:480px;margin:70px auto 0}
+#jarbtn{border:0;padding:0;background:none;width:180px;color:var(--ink)}
+#jarbtn:hover{background:none}
+#jarbtn.shake svg{animation:shake .5s ease}
+@keyframes shake{25%{rotate:-6deg}60%{rotate:5deg}}
+.slip{margin:16px auto;background:#fff;box-shadow:0 10px 26px #2a22332e;padding:22px;min-height:80px;font:500 28px/1.25 var(--hand);rotate:-1.5deg}
+.slip.pop{animation:pop .7s var(--ease)}
+@keyframes pop{from{opacity:0;translate:0 -30px;scale:.6}}
+.tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{color:var(--ink);border:1px solid var(--ink)}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.dedicate{text-align:center;max-width:420px;margin:80px auto 0}
+.dedicate figure{margin:0 auto 18px}
+.dedicate figure img{aspect-ratio:1/1}
+
+@media(prefers-reduced-motion:reduce){
+  #player.playing #disc,#jarbtn.shake svg,.slip.pop{animation:none}
+  *{transition:none!important}
+  html{scroll-behavior:auto}
+  #petals{display:none}
+  #disc:hover,#player.moving #disc{transform:none}
+}
