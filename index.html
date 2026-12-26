@@ -7,6 +7,8 @@
 <meta name="theme-color" content="#05061a">
 <title>For Liza</title>
 <link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Sacramento&display=swap">
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -22,7 +24,7 @@
   <div id="panel" hidden><b id="song"></b><span id="by"></span><div id="line" aria-live="polite"></div><button id="pp">Play</button> <button id="next">Next song</button></div>
   <button id="disc" aria-label="Song player" aria-expanded="false"></button>
 </div>
-<audio id="audio" preload="auto"></audio>
+<audio id="audio" preload="none"></audio>
 <canvas id="petals" aria-hidden="true"></canvas>
 <div id="sticker" class="paused" aria-hidden="true"><span class="sn">♪</span><p id="sline"></p></div>
 
@@ -36,23 +38,23 @@
   <svg class="torn" id="torn" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
   <h2 class="t">You and me</h2>
   <div class="spread">
-    <figure class="big" style="--r:-3deg"><img src="photos/mela.jpg" alt="Looking at each other at a fair" loading="lazy" decoding="async"><figcaption>my favourite view</figcaption></figure>
-    <figure style="--r:4deg;--tr:5deg"><img src="photos/selfie.jpg" alt="Close selfie" loading="lazy" decoding="async"><figcaption>you fit right here</figcaption></figure>
-    <figure style="--r:-4deg"><img src="photos/s2.jpg" alt="Heads together" loading="lazy" decoding="async"><figcaption>no words needed</figcaption></figure>
-    <figure style="--r:2deg"><img src="photos/s1.jpg" alt="Night selfie" loading="lazy" decoding="async"><figcaption>late evenings with you</figcaption></figure>
+    <figure class="big" style="--r:-3deg"><picture><source srcset="photos/mela.webp" type="image/webp"><img src="photos/mela.jpg" alt="Looking at each other at a fair" loading="lazy" decoding="async"></picture><figcaption>my favourite view</figcaption></figure>
+    <figure style="--r:4deg;--tr:5deg"><picture><source srcset="photos/selfie.webp" type="image/webp"><img src="photos/selfie.jpg" alt="Close selfie" loading="lazy" decoding="async"></picture><figcaption>you fit right here</figcaption></figure>
+    <figure style="--r:-4deg"><picture><source srcset="photos/s2.webp" type="image/webp"><img src="photos/s2.jpg" alt="Heads together" loading="lazy" decoding="async"></picture><figcaption>no words needed</figcaption></figure>
+    <figure style="--r:2deg"><picture><source srcset="photos/s1.webp" type="image/webp"><img src="photos/s1.jpg" alt="Night selfie" loading="lazy" decoding="async"></picture><figcaption>late evenings with you</figcaption></figure>
   </div>
 
   <h2 class="t">Colours and festivals</h2>
   <div class="spread">
-    <figure style="--r:3deg"><img src="photos/holi.jpg" alt="Faces with Holi colours" loading="lazy" decoding="async"><figcaption>covered in colour, still cutest</figcaption></figure>
-    <figure class="big" style="--r:-2deg;--tr:4deg"><img src="photos/yellow.jpg" alt="Liza in a yellow dupatta beside Aditya at night" loading="lazy" decoding="async"><figcaption>you, in yellow</figcaption></figure>
+    <figure style="--r:3deg"><picture><source srcset="photos/holi.webp" type="image/webp"><img src="photos/holi.jpg" alt="Faces with Holi colours" loading="lazy" decoding="async"></picture><figcaption>covered in colour, still cutest</figcaption></figure>
+    <figure class="big" style="--r:-2deg;--tr:4deg"><picture><source srcset="photos/yellow.webp" type="image/webp"><img src="photos/yellow.jpg" alt="Liza in a yellow dupatta beside Aditya at night" loading="lazy" decoding="async"></picture><figcaption>you, in yellow</figcaption></figure>
   </div>
   <h2 class="t">Little things</h2>
   <div class="spread">
-    <figure style="--r:-4deg"><img src="photos/rose.jpg" alt="A peach rose held in hand" loading="lazy" decoding="async"><figcaption>remember this rose?</figcaption></figure>
-    <figure style="--r:2deg;--tr:6deg"><img src="photos/her.jpg" alt="Liza resting her chin on her hand" loading="lazy" decoding="async"><figcaption>that look</figcaption></figure>
-    <figure style="--r:-2deg"><img src="photos/read.jpg" alt="Both looking down together" loading="lazy" decoding="async"><figcaption>even quiet is nice</figcaption></figure>
-    <figure style="--r:3deg"><img src="photos/bday.jpg" alt="Selfie indoors" loading="lazy" decoding="async"><figcaption>golden retriever &amp; black cat</figcaption></figure>
+    <figure style="--r:-4deg"><picture><source srcset="photos/rose.webp" type="image/webp"><img src="photos/rose.jpg" alt="A peach rose held in hand" loading="lazy" decoding="async"></picture><figcaption>remember this rose?</figcaption></figure>
+    <figure style="--r:2deg;--tr:6deg"><picture><source srcset="photos/her.webp" type="image/webp"><img src="photos/her.jpg" alt="Liza resting her chin on her hand" loading="lazy" decoding="async"></picture><figcaption>that look</figcaption></figure>
+    <figure style="--r:-2deg"><picture><source srcset="photos/read.webp" type="image/webp"><img src="photos/read.jpg" alt="Both looking down together" loading="lazy" decoding="async"></picture><figcaption>even quiet is nice</figcaption></figure>
+    <figure style="--r:3deg"><picture><source srcset="photos/bday.webp" type="image/webp"><img src="photos/bday.jpg" alt="Selfie indoors" loading="lazy" decoding="async"></picture><figcaption>golden retriever &amp; black cat</figcaption></figure>
   </div>
 </section>
 
@@ -103,7 +105,7 @@ LateNightCravings❤️</p></div></div>
     <p id="left"></p>
   </div>
   <div class="dedicate">
-    <figure style="--r:-2deg"><img id="cover" src="photos/mela.jpg" alt="Album cover: the two of you at a fair" loading="lazy" decoding="async"><figcaption>This song is dedicated to you</figcaption></figure>
+    <figure style="--r:-2deg"><img id="cover" src="photos/mela.webp" alt="Album cover: the two of you at a fair" loading="lazy" decoding="async"><figcaption>This song is dedicated to you</figcaption></figure>
     <p><b>Line Without a Hook</b>, Ricky Montgomery<br><b>Ride It (Kya Yehi Pyaar Hai)</b>, Hindi version, Jay Sean</p>
   </div>
 </section>

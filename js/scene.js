@@ -5,29 +5,37 @@
    Both paths respect "reduce motion" and pause when off screen. */
 window.FlowerScene = (() => {
   const { still, clamp } = window.App;
-  const VS=`attribute vec3 p,q,n,c;attribute vec2 uv;attribute vec3 m;
+  /* Varyings are kept as plain vec4s (data in .w) and the fragment shader asks
+     for highp, because some phone GPUs render mixed mediump vec3 varyings as zero. */
+  const VS=`attribute vec3 aPos,aBud,aNrm,aCol;attribute vec2 aUv;attribute vec3 aInf;
   uniform float t,ang,scale,px;uniform mediump float mode;uniform vec2 res,off;
-  varying vec3 vn,vc,vp;varying vec2 vuv;varying float vk,va,vh;
+  varying vec4 vA;varying vec4 vB;varying vec4 vC;varying vec2 vUv;
   vec3 rot(vec3 a){float c0=cos(ang),s=sin(ang);a=vec3(a.x*c0+a.z*s,a.y,a.z*c0-a.x*s);float cx=cos(.12),sx=sin(.12);return vec3(a.x,a.y*cx-a.z*sx,a.y*sx+a.z*cx);}
   void main(){
-   float T=t-m.y; float open=smoothstep(3.0,6.2,T);
-   vec3 P=mix(q,p,open); float h=clamp((p.y+270.)/760.,0.,1.);
-   va=1.;
+   float T=t-aInf.y; float open=smoothstep(3.0,6.2,T);
+   vec3 P=mix(aBud,aPos,open); float h=clamp((aPos.y+270.)/760.,0.,1.);
+   float va=T;
    if(mode>1.5){ /* particles fly in from a cloud */
-     float s=m.z; vec3 far=vec3(sin(s*91.7),sin(s*47.3+2.),sin(s*23.9+4.))*vec3(330.,420.,260.)+vec3(0.,60.,0.);
-     float e=smoothstep(s*.9,1.5+s*.9,T); e=1.-pow(1.-e,3.);
-     far.xz+=vec2(sin(t*.8+s*30.),cos(t*.7+s*20.))*25.*(1.-e);
-     P=mix(far,P,e); va=smoothstep(0.,.5,t)*(1.-smoothstep(4.6,6.4,T))*(.55+.45*sin(t*6.+s*60.));
+     float ps=aInf.z; vec3 far=vec3(sin(ps*91.7),sin(ps*47.3+2.),sin(ps*23.9+4.))*vec3(330.,420.,260.)+vec3(0.,60.,0.);
+     float e=smoothstep(ps*.9,1.5+ps*.9,T); e=1.-pow(1.-e,3.);
+     far.xz+=vec2(sin(t*.8+ps*30.),cos(t*.7+ps*20.))*25.*(1.-e);
+     P=mix(far,P,e); va=smoothstep(0.,.5,t)*(1.-smoothstep(4.6,6.4,T))*(.55+.45*sin(t*6.+ps*60.));
    }
    vec3 r=rot(P); float f=1400./(1400.-r.z); vec2 s=off+vec2(r.x,-r.y)*f*scale;
    gl_Position=vec4(s.x/res.x*2.-1.,1.-s.y/res.y*2.,-r.z/900.-(mode>.5&&mode<1.5?.004:0.),1.);
-   gl_PointSize=px*(1.3+m.z*1.8);
-   vn=rot(n);vc=c;vp=r;vuv=uv;vk=m.x;vh=h; if(mode<1.5)va=T;
+   gl_PointSize=px*(1.3+aInf.z*1.8);
+   vA=vec4(r,aInf.x);vB=vec4(rot(aNrm),h);vC=vec4(aCol,va);vUv=aUv;
   }`;
-  const FS=`precision mediump float;uniform float mode;
-  varying vec3 vn,vc,vp;varying vec2 vuv;varying float vk,va,vh;
-  float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+  const FS=`#ifdef GL_FRAGMENT_PRECISION_HIGH
+  precision highp float;
+  #else
+  precision mediump float;
+  #endif
+  uniform mediump float mode;
+  varying vec4 vA;varying vec4 vB;varying vec4 vC;varying vec2 vUv;
+  float hash(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
   void main(){
+   vec3 vp=vA.xyz, vn=vB.xyz, vc=vC.xyz; float vk=vA.w, vh=vB.w, va=vC.w; vec2 vuv=vUv;
    if(mode>1.5){float d=length(gl_PointCoord-.5);if(d>.5)discard;float a=va*(1.-d*2.);gl_FragColor=vec4(mix(vec3(1.,.86,.6),vc,.45)*a,a);return;}
    float T=va;
    if(mode>.5){ /* wireframe draws upward, then fades */
@@ -37,11 +45,12 @@ window.FlowerScene = (() => {
    vec3 base=vc;
    if(vk>.5&&vk<1.5){vec2 g=vec2(vuv.x*26.,vuv.y*9.);float spot=step(.72,hash(floor(g)))*step(length(fract(g)-.5),.3)*step(.18,vuv.x)*step(vuv.x,.62)*step(abs(vuv.y),.72);base=mix(base,vec3(.55,.02,.24),spot*.9);}
    float lit=smoothstep(4.2,6.3,T);
-   vec3 V=normalize(vec3(0.,0.,1400.)-vp), N=normalize(vn); if(dot(N,V)<0.)N=-N;
+   vec3 V=normalize(vec3(0.,0.,1400.)-vp);
+   float nl=length(vn); vec3 N=nl>1e-4?vn/nl:vec3(0.,0.,1.); if(dot(N,V)<0.)N=-N;
    vec3 L=normalize(vec3(-.45,.65,.62));
    float diff=max(dot(N,L),0.), wrap=clamp((dot(N,L)+.6)/1.6,0.,1.);
    float spec=pow(max(dot(N,normalize(L+V)),0.),vk>2.5?18.:34.)*(vk>.5&&vk<2.5?.28:.16);
-   float rim=pow(1.-max(dot(N,V),0.),2.5);
+   float rim=pow(clamp(1.-max(dot(N,V),0.),0.,1.),2.5);
    float back=pow(max(dot(-N,normalize(vec3(.5,.35,-.8))),0.),1.5)+rim*.6;
    float soft=vk>.5&&vk<2.5?1.:.3;
    vec3 sh=base*(.34+.5*wrap+.26*diff);
@@ -57,7 +66,7 @@ window.FlowerScene = (() => {
     const gl = cv.getContext('webgl', { antialias: true, alpha: true, premultipliedAlpha: true });
     if (!gl || !gl.getExtension('OES_element_index_uint')) return fallback(cv, kind);
     const low = kind === 'lilies';
-    let W = 0, H = 0, d = 1, on = false, vis = false, raf = 0, start = null, now0 = 0, buf = null, U, box;
+    let W = 0, H = 0, d = 1, on = false, vis = false, raf = 0, start = null, now0 = 0, buf = null, U, box, fb = null, ok = false, failed = false, ro, io;
 
     function init() {
       const prog = gl.createProgram();
@@ -65,10 +74,12 @@ window.FlowerScene = (() => {
         const s = gl.createShader(type);
         gl.shaderSource(s, src);
         gl.compileShader(s);
-        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+        /* a shader that does not build on this GPU must not stop the page: use the 2D flowers */
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { failed = true; return; }
         gl.attachShader(prog, s);
       }
       gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS) || !gl.getProgramParameter(prog, gl.ACTIVE_UNIFORMS)) { failed = true; return; }
       gl.useProgram(prog);
       const b = make(), data = new Float32Array(b.v);
       const makeBuf = (target, arr) => {
@@ -78,8 +89,9 @@ window.FlowerScene = (() => {
         return x;
       };
       makeBuf(gl.ARRAY_BUFFER, data);
-      [['p', 3, 0], ['q', 3, 3], ['n', 3, 6], ['c', 3, 9], ['uv', 2, 12], ['m', 3, 14]].forEach(([name, n, o]) => {
+      [['aPos', 3, 0], ['aBud', 3, 3], ['aNrm', 3, 6], ['aCol', 3, 9], ['aUv', 2, 12], ['aInf', 3, 14]].forEach(([name, n, o]) => {
         const l = gl.getAttribLocation(prog, name);
+        if (l < 0) { failed = true; return; }
         gl.enableVertexAttribArray(l);
         gl.vertexAttribPointer(l, n, gl.FLOAT, false, 68, o * 4);
       });
@@ -107,7 +119,8 @@ window.FlowerScene = (() => {
       gl.uniform1f(U.scale, s);
       gl.uniform1f(U.px, d * Math.max(.8, s));
       gl.uniform2f(U.res, W, H);
-      gl.uniform2f(U.off, W / 2, bottom + box.y0 * s);
+      const oy = bottom + box.y0 * s;
+      gl.uniform2f(U.off, W / 2, oy);
       const pass = (i, mode, prim) => {
         gl.uniform1f(U.mode, mode);
         gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, buf[i][0]);
@@ -117,11 +130,43 @@ window.FlowerScene = (() => {
       gl.depthMask(true);
       gl.disable(gl.BLEND);
       pass(0, 0, gl.TRIANGLES);
+      if (!ok && t > 6.6) {
+        ok = true;
+        if (fillMissing(s, oy, bottom)) toFallback();
+        if (fb) return;
+      }
       gl.depthMask(false);
       gl.enable(gl.BLEND);
       gl.blendFunc(gl.ONE, gl.ONE);
       if (t < 8) pass(1, 1, gl.LINES);
       if (t < 9) pass(2, 2, gl.POINTS);
+    }
+
+    /* Some phone GPUs drop the vertex colours and draw the flowers as black
+       silhouettes. Once the bloom is fully shaded, test a few pixels of the
+       fill; if they are black, switch to the 2D canvas flowers instead. */
+    function fillMissing(s, oy, bottom) {
+      const x0 = W / 2 - box.x * s, x1 = W / 2 + box.x * s;
+      const yT = oy - box.y1 * s, yB = bottom;
+      const px = new Uint8Array(4);
+      let n = 0, hits = 0;
+      for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) {
+        const gx = Math.round((x0 + (x1 - x0) * (.1 + .8 * i / 5)) * d);
+        const gy = Math.round((H - (yT + (yB - yT) * (.1 + .8 * j / 5))) * d);
+        if (gx < 0 || gy < 0 || gx >= cv.width || gy >= cv.height) continue;
+        n++;
+        gl.readPixels(gx, gy, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+        if (px[0] + px[1] + px[2] > 48) hits++;
+      }
+      return n >= 16 && hits < Math.max(3, n * .12);
+    }
+    function toFallback() {
+      on = false;
+      buf = null;
+      ro.disconnect();
+      io.disconnect();
+      fb = fallback(cv, kind);
+      fb.play();
     }
 
     const size = () => {
@@ -140,18 +185,31 @@ window.FlowerScene = (() => {
       if (start === null) start = now;
       now0 = (now - start) / 1000;
       draw(now0);
-      raf = requestAnimationFrame(loop);
+      if (on && vis) raf = requestAnimationFrame(loop);
     }
     const kick = () => { if (on && vis && !raf) raf = requestAnimationFrame(loop); };
 
     init();
-    new ResizeObserver(size).observe(cv);
-    new IntersectionObserver(([e]) => { vis = e.isIntersecting; kick(); }).observe(cv);
+    if (failed) {
+      fb = fallback(cv, kind);
+      return { play() { fb.play(); } };
+    }
+    ro = new ResizeObserver(size);
+    ro.observe(cv);
+    io = new IntersectionObserver(([e]) => { vis = e.isIntersecting; kick(); });
+    io.observe(cv);
     cv.addEventListener('webglcontextlost', e => { e.preventDefault(); buf = null; });
-    cv.addEventListener('webglcontextrestored', () => { init(); draw(now0); kick(); });
+    cv.addEventListener('webglcontextrestored', () => {
+      failed = false;
+      init();
+      if (failed) { buf = null; toFallback(); return; }
+      draw(now0);
+      kick();
+    });
 
     return {
       play() {
+        if (fb) return fb.play();
         start = null;
         now0 = 0;
         if (still) { now0 = 20; draw(20); return; }

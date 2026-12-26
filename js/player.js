@@ -18,7 +18,7 @@ window.Player = (() => {
   ];
   const VOLUME = .45;        /* soft, not loud */
   const SHORT_EVERY = 6;     /* seconds each short line stays on screen */
-  const COVERS = ['photos/cover.jpg', 'photos/mela.jpg'];
+  const COVERS = ['photos/cover.jpg', 'photos/mela.webp'];
 
   const au = $('#audio');
   const player = $('#player'), panel = $('#panel'), lineEl = $('#line'), disc = $('#disc');
@@ -150,6 +150,7 @@ window.Player = (() => {
   function play() {
     if (missing) return;
     au.volume = VOLUME;
+    if (au.preload !== 'auto') au.preload = 'auto'; /* the song downloads only after the tap */
     const p = au.play();
     if (p && p.catch) p.catch(() => state());
   }

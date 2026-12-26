@@ -20,14 +20,14 @@ python -m http.server 8000
 | `css/style.css` | All styles. |
 | `js/core.js` | Shared helpers (`$`, reduced-motion check, easing, random). |
 | `js/flowers.js` | WebGL flower geometry: Bezier curves, Bishop frames for stems, lilies and rose bouquet. |
-| `js/scene.js` | WebGL renderer (depth buffer, subsurface glow, specular) and a 2D canvas fallback for devices without WebGL. |
+| `js/scene.js` | WebGL renderer (depth buffer, subsurface glow, specular) and a 2D canvas fallback for devices without WebGL or where the WebGL colours fail (it tests a few pixels once the bloom is shaded and swaps to the 2D flowers if they are black). |
 | `js/portrait.js` | Particle portrait: 3D dots form the two of you, Liza, then a heart. Drag to turn. |
 | `js/petals.js` | Falling petals over the album. |
 | `js/player.js` | Songs, soft volume, timed lyrics, cover art, floating player. |
 | `js/main.js` | Countdown, polaroid reveal, jar of notes, start and ending wiring. |
 | `data/notes.js` | **Edit the jar notes here.** |
 | `data/portraits.js` | Packed point data for the particle portrait (generated, no need to edit). |
-| `photos/` | Album photos. The cover is `photos/mela.jpg` unless `photos/cover.jpg` exists. |
+| `photos/` | Album photos: `.webp` files (about half the size) with the original `.jpg` files as a fallback for old browsers. The cover is `photos/mela.webp` unless `photos/cover.jpg` exists. |
 | `audio/song1.mp3` | "Line Without a Hook", Ricky Montgomery. |
 | `audio/song2.mp3` | "Ride It (Kya Yehi Pyaar Hai)", Hindi version, Jay Sean. |
 
@@ -53,6 +53,7 @@ Without it, the dedication card uses `photos/mela.jpg`.
 
 ## Motion and performance
 
-- Images are lazy-loaded.
+- Images are lazy-loaded. Photos are WebP (about 295 KB for all ten).
+- The song does not download until "Tap to open", so it does not slow the page on mobile data.
 - Flower scenes, the particle portrait and petals pause when they are off screen.
 - "Reduce motion" is respected: flowers show their finished frame, the portrait is still, petals and spinning are off.
