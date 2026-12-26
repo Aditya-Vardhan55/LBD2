@@ -22,9 +22,11 @@ window.Player = (() => {
 
   const au = $('#audio');
   const player = $('#player'), panel = $('#panel'), lineEl = $('#line'), disc = $('#disc');
+  const sticker = $('#sticker'), sLine = $('#sline');
   let song = 0, missing = false;
   let lyrics = null, lyricIdx = -2, loadToken = 0;
   let shortIdx = 0, shortClock = 0, lastTick = 0;
+  let stickerText = null;
 
   /* Parse an LRC file into sorted { t, text } entries (t in seconds).
      Supports [mm:ss], [mm:ss.xx], [mm:ss:xx], several tags on one line and [offset:ms]. */
@@ -47,8 +49,35 @@ window.Player = (() => {
     if (lineEl.textContent !== text) lineEl.textContent = text;
   }
 
+  /* Corner lyric sticker: each word lights up in turn, spread over the time
+     the line is on screen, like the music sticker lyrics on Instagram. */
+  function wordStep(text, dur) {
+    const n = Math.max(1, String(text).trim().split(/\s+/).length);
+    if (n < 2) return 0;
+    return Math.max(.12, Math.min(.62, (dur * .62) / (n - 1)));
+  }
+  function buildSticker(text, dur, again) {
+    if (!sLine) return;
+    if (stickerText === text && !again) return;
+    stickerText = text;
+    const step = wordStep(text, dur);
+    sLine.textContent = '';
+    String(text).trim().split(/\s+/).forEach((word, i) => {
+      if (i) sLine.appendChild(document.createTextNode(' '));
+      const w = document.createElement('span');
+      w.className = 'w';
+      w.textContent = word;
+      w.style.setProperty('--d', (i * step).toFixed(2) + 's');
+      sLine.appendChild(w);
+    });
+  }
+
   function showCurrent(force) {
-    if (missing) { setLine('Song file not added yet'); return; }
+    if (missing) {
+      setLine('Song file not added yet');
+      buildSticker('Song file not added yet', 0, force);
+      return;
+    }
     if (lyrics && lyrics.entries.length) {
       const cur = au.currentTime - lyrics.offset;
       let i = -1;
@@ -59,16 +88,24 @@ window.Player = (() => {
       }
       if (i !== lyricIdx || force) {
         lyricIdx = i;
-        setLine(i < 0 ? '♪' : list[i].text);
+        const text = i < 0 ? '♪' : list[i].text;
+        setLine(text);
+        if (i < 0) buildSticker(text, 0, force);
+        else {
+          const end = i + 1 < list.length ? list[i + 1].t : list[i].t + 5;
+          buildSticker(text, Math.max(1.2, Math.min(6, end - Math.max(list[i].t, cur))), force);
+        }
       }
     } else if (force) {
       shortIdx = 0;
       shortClock = 0;
       setLine(SHORT_LINES[0]);
+      buildSticker(SHORT_LINES[0], SHORT_EVERY, true);
     } else if (shortClock >= SHORT_EVERY) {
       shortClock = 0;
       shortIdx = (shortIdx + 1) % SHORT_LINES.length;
       setLine(SHORT_LINES[shortIdx]);
+      buildSticker(SHORT_LINES[shortIdx], SHORT_EVERY, false);
     }
   }
 
@@ -105,6 +142,7 @@ window.Player = (() => {
   function state() {
     const playing = !au.paused && !missing;
     player.classList.toggle('playing', playing);
+    if (sticker) sticker.classList.toggle('paused', !playing);
     $('#pp').textContent = playing ? 'Pause' : 'Play';
     $('#pp').setAttribute('aria-label', playing ? 'Pause song' : 'Play song');
   }
@@ -171,6 +209,7 @@ window.Player = (() => {
     disc.onclick = () => {
       panel.hidden = !panel.hidden;
       disc.setAttribute('aria-expanded', String(!panel.hidden));
+      if (sticker) sticker.classList.toggle('dim', !panel.hidden);
     };
     setSong(0);
     setInterval(() => tick(performance.now()), 200);

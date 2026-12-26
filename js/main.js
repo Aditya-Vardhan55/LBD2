@@ -86,6 +86,7 @@
   }
   $('#open').onclick = () => {
     $('#player').hidden = false;
+    $('#sticker').classList.add('on');
     Player.play();
     begin();
   };

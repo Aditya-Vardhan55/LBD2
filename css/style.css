@@ -55,7 +55,7 @@ figcaption{font:500 27px/1.2 var(--hand);text-align:center;padding:10px 0 4px;cl
 #note>div{overflow:hidden}
 #note.open{grid-template-rows:1fr}
 #note p{background:#fff;padding:28px 24px;margin:18px 4px;font:500 27px/1.35 var(--hand);text-align:left;box-shadow:0 10px 26px #2a22332e}
-.end{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding-bottom:96px}
+.end{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding-bottom:112px}
 .end>*:not(canvas){position:relative}
 .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 #petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
@@ -79,6 +79,24 @@ figcaption{font:500 27px/1.2 var(--hand);text-align:center;padding:10px 0 4px;cl
 #line{margin:6px 0;font:500 22px/1.15 var(--hand);color:var(--gold);min-height:50px;display:grid;place-items:center}
 #panel button{font-size:15px;min-height:44px;padding:6px 14px}
 
+/* corner lyric sticker: Instagram-style words that light up as the song plays */
+#sticker{position:fixed;z-index:6;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));box-sizing:border-box;max-width:min(330px,calc(100vw - 104px));display:flex;align-items:center;gap:9px;padding:7px 13px 7px 8px;border-radius:18px;background:#0d1140e8;border:1px solid #f2dc6b55;box-shadow:0 8px 24px #0007;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);rotate:-2deg;pointer-events:none;opacity:0;visibility:hidden;translate:0 14px;scale:.95;transition:opacity .6s,translate .6s var(--ease),scale .6s var(--ease),visibility .6s}
+#sticker.on{opacity:1;visibility:visible;translate:0 0;scale:1}
+#sticker.dim{opacity:0;translate:0 10px;scale:.95}
+#sticker .sn{flex:none;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;font:700 19px/1 var(--serif);animation:notePulse 1.6s ease-in-out infinite}
+#sticker.paused .sn{animation-play-state:paused}
+@keyframes notePulse{50%{scale:1.12;rotate:8deg}}
+#sline{margin:0;font:700 24px/1.2 var(--hand);color:var(--petal);text-align:left}
+#sline .w{display:inline-block;padding:0 5px;margin:0 -1px;border-radius:7px;background:linear-gradient(var(--gold),#ffe89a) no-repeat left 50%/0% 78%;color:var(--petal);opacity:.32;transform:translateY(5px) scale(.9);animation:wordOn .55s var(--ease) var(--d,0s) both}
+#sticker.paused .w{animation-play-state:paused}
+@keyframes wordOn{
+  0%{background-size:0% 78%;color:var(--petal);opacity:.32;transform:translateY(6px) scale(.86)}
+  40%{background-size:100% 78%;color:var(--petal);opacity:1;transform:translateY(-3px) scale(1.16)}
+  46%{color:var(--ink)}
+  70%{transform:translateY(1px) scale(.97)}
+  100%{background-size:100% 78%;color:var(--ink);opacity:1;transform:none}
+}
+
 /* jar of notes + dedication */
 .jar{text-align:center;max-width:480px;margin:70px auto 0}
 #jarbtn{border:0;padding:0;background:none;width:180px;color:var(--ink)}
@@ -95,10 +113,16 @@ figcaption{font:500 27px/1.2 var(--hand);text-align:center;padding:10px 0 4px;cl
 .dedicate figure{margin:0 auto 18px}
 .dedicate figure img{aspect-ratio:1/1}
 
+/* keep the hero scroll hint above the lyric sticker on small screens */
+@media(max-width:900px){.down{bottom:114px}}
+
 @media(prefers-reduced-motion:reduce){
   #player.playing #disc,#jarbtn.shake svg,.slip.pop{animation:none}
   *{transition:none!important}
   html{scroll-behavior:auto}
   #petals{display:none}
   #disc:hover,#player.moving #disc{transform:none}
+  #sticker{rotate:none}
+  #sticker .sn{animation:none}
+  #sticker .w{animation:none;opacity:1;color:var(--ink);background-size:100% 78%;transform:none}
 }
